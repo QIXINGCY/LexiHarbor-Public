@@ -7,9 +7,9 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 ui = """
-app.js bilingual.js classics.css classics.js coast.svg editions.js engine.js glossary.js
+app.js bilingual.js classics.css classics.js coast.svg contexts.js editions.js engine.js glossary.js
 grammar.css grammar.js icons.svg index.html lookup.js mark.svg notebook.css notebook.js
-reading.js resources.css resources.js starter.json style.css titles.json translations.js
+reader.js reader.css reading.js resources.css resources.js starter.json style.css titles.json translations.js
 """.split()
 scripts = """
 classic-titles.json classics.json classics.py dictionary.py grammar.py install.py

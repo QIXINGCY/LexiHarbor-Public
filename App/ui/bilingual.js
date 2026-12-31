@@ -35,7 +35,7 @@ export class BilingualReader {
      const info=this.running||this.paused?`${this.done} / ${this.units.length}`:this.errors?'部分失败':this.chinese&&this.units.some(u=>!u.reference)?'含机译':'';
      left=this.api.chapterTools(this.chapter)+`<span class="tr-status" role="status">${info}</span>`
    }
-   return `${left}<div class="tr-actions">${buttons}</div>`
+   return `${left}<div class="tr-actions"><button class="tr-action type-button" type="button" data-do="paper-open" aria-label="阅读设置" title="阅读设置">Aa</button>${buttons}</div>`
  }
  actionButton(i){
   const u=this.units[i],name=u.show?'收起译文':i===0?'翻译标题':'翻译本句';
@@ -52,7 +52,7 @@ export class BilingualReader {
  line(i,original){
    let u=this.units[i];
    const analyze=i?`<button class="syntax-open" data-do="syntax" data-id="${i}" title="分析本句语法" aria-label="分析第 ${i} 句语法">语法</button>`:'';
-   const audio=this.chapter&&i?`<button class="narrate" data-do="read-aloud" data-id="${i}" title="朗读本句" aria-label="朗读第 ${i} 句">${this.api.icon('volume-2',15)}</button>`:'';
+   const audio=i?`<button class="narrate" data-do="read-aloud" data-id="${i}" title="朗读本句" aria-label="朗读第 ${i} 句">${this.api.icon('volume-2',15)}</button>`:'';
    return `<span class="tr-line ${u.show?'expanded':''}${i===0?' tr-heading':''}" data-line="${i}"><span class="tr-source">${original}<span class="line-actions">${this.actionButton(i)}${analyze}${audio}</span></span><span class="tr-zh" lang="zh-CN" id="zh-${i}" ${u.show?'':'hidden'}>${this.translation(i)}</span></span>`
  }
  toolbar(){

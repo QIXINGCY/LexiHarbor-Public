@@ -6,6 +6,8 @@ import {originals} from './reading.js';
 import {BilingualReader} from './bilingual.js';
 import {grammarDialog} from './grammar.js';
 import {classicShelf} from './classics.js';
+import {anchor,gapParts,normalizeAnswer,hideInLabel} from './contexts.js';
+import {readingStyle,keepArticle} from './reader.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const app=$('#app'),modal=$('#dialog'),main=$('main'),sidebar=$('#sidebar');
@@ -64,7 +66,7 @@ function restore(){
    await notebook.flush();
    const known=new Set(events.map(e=>e.t+'|'+e.w)),extra=[],newNotes=notebook.merge(x),newCache=cache.slice();
    for(let {t,w,ok,kind} of x.events){
-     if((!map.has(w)&&!validReadingKey(w))||!Number.isSafeInteger(t)||t<0||t>Date.now()+DAY||typeof ok!=='boolean'||typeof kind!=='string'||!Object.hasOwn(modes,kind)&&kind!=='card')continue;
+     if((!map.has(w)&&!validReadingKey(w)&&!newNotes.has(w))||!Number.isSafeInteger(t)||t<0||t>Date.now()+DAY||typeof ok!=='boolean'||typeof kind!=='string'||!Object.hasOwn(modes,kind)&&!['card','cloze'].includes(kind))continue;
      let id=t+'|'+w;if(!known.has(id)){known.add(id);extra.push({t,w,ok,kind})}
    }
    for(let a of x.custom)if(typeof a.id==='string'&&a.id.startsWith('own-')&&typeof a.title==='string'&&Array.isArray(a.paras)&&a.paras.every(p=>typeof p==='string')&&!newCache.find(b=>b.id===a.id))newCache.unshift({id:a.id,title:a.title,paras:a.paras,source:'我的文章'});
@@ -104,16 +106,18 @@ function emphasis(s,w){
 }
 const ex=v=>v.note?notebook.sample(v.note):!v.e?'':`<div class="example"><div class="row"><div class="en">${emphasis(v.e,v.w)}</div>${play(v.e)}</div>${v.c?`<p>${esc(v.c)}</p>`:''}</div>`;
 const notebook=createNotebook({modal,main,esc,fmt,pop,toast,icon,button,ib,act,title,play,emphasis,interval,
- getStats:()=>model.stats,deck:()=>map,write:data=>save('prefs',{cfg,...data}),call,start,
+ getStats:()=>model.stats,deck:()=>map,write:data=>save('prefs',{cfg,...data}),call,start,locate,
  refresh(){
    if(page==='notebook'){render(false);return}
+   if(page==='article'&&current.marked&&!current.quiet)notebook.markSaved();
    if(page==='library'&&filter==='star')fillLibrary();
    $$('[data-do="star"]').forEach(el=>el.outerHTML=star(map.get(el.dataset.id)));
    updateNoteCount()
  }});
 const flushReading=window.flushReading;
+const style=readingStyle({main,modal,pop,button,icon,get,save,toast,align:classics.translate});
 let writingGrade=Promise.resolve();
-window.flushReading=()=>Promise.all([flushReading(),notebook.flush(),writingGrade]);
+window.flushReading=()=>Promise.all([flushReading(),notebook.flush(),writingGrade,style.flush()]);
 const lookup=readingDictionary({modal,pop,esc,play,button,notebook,showWord,emphasis});
 function showWord(v,note='',context='',reading=false){
  let s=model.stats.get(v.w);
@@ -126,7 +130,7 @@ function showWord(v,note='',context='',reading=false){
    const para=page==='article'?current.sentences.findIndex(row=>row.some(sentence=>sentence.ws.includes(v))):-1;
    const sentence=current?.sentences[para]?.find(s=>s.ws.includes(v));
    const src=sentence?(current.a.book?current.a.source:current.a.title)+' · 第 '+(para+1)+' 段':'词汇库';
-   notebook.bind({w:v.w,p:v.p,z:v.z,e:sentence?.text||v.e,c:sentence?current.tr.units[sentence.line].reference||'':v.c||'',source:src,tag:'备考词汇'},v)
+   notebook.bind({w:v.w,p:v.p,z:v.z,e:sentence?.text||v.e,c:sentence?current.tr.units[sentence.line].reference||'':v.c||'',source:src,tag:'备考词汇'},v,sentence?current.a:null,para)
  }
 }
 function streak(){
@@ -169,6 +173,7 @@ function home(){
  <div class="bigword"><button ${act('word',v.w)}>${esc(v.w)}</button>${play(v.w)}</div>
  <div class="phon">${v.p?`/${esc(v.p)}/`:''}</div><div class="short">${esc(v.z)}</div>
  <button class="quote" ${act('word',v.w)}>${emphasis(v.e,v.w)}</button></section></div>
+ ${notebook.dashboard()}
  ${head('专项练习',next('nav','全部练习','practice'))}${tiles()}
  ${head('推荐精读',next('nav','更多文章','read'))}${classics.continueLink()}<div class="grid2">${articles().slice(0,2).map(articleTile).join('')}</div>`
 }
@@ -219,9 +224,18 @@ function selectWords(list,num,kind){
  if(scope==='all'||kind==='card')rest.sort((a,b)=>score(a)-score(b));
  return [...due,...rest].slice(0,num)
 }
+function tryGaps(){
+ const list=[];
+ for(const v of shuffle(bookWords().filter(v=>v.e&&v.w.length>3&&v.w.length<15&&v.e.length<=165))){
+   const gaps=gapParts(v.w,v.e);if(!gaps)continue;
+   list.push({...v,gaps});
+   if(list.length===5)break
+ }
+ start('cloze',list,list.length,'home')
+}
 function start(kind,list=null,num=count,back=page==='quiz'?'practice':page){
  let batch;
- if(back==='notebook'&&list)batch=list.slice(0,num);
+ if((back==='notebook'||kind==='cloze')&&list)batch=list.slice(0,num);
  else if(!list&&kind==='card'){
     let seen=today(),size=Math.max(1,cfg.goal-seen.size);
     if(seen.size>=cfg.goal)size=10;
@@ -234,6 +248,7 @@ function start(kind,list=null,num=count,back=page==='quiz'?'practice':page){
 }
 function question(){
  let q=quiz;
+ q.hint=false;
  q.v=q.batch[q.pos];q.flipped=false;q.answered=false;q.compared=false;q.recording=false;q.heard='';q.audio=false;q.busy=false;q.input='';
  if(q.v&&q.kind==='meaning'){
     let cut=v=>v.z.split('；').slice(0,2).join('；').slice(0,60);
@@ -259,7 +274,7 @@ function testPage(){
    <div class="row center">${exit}${retry}</div></section>${miss.length?head('本组错词')+`<section class="panel">${missed}</section>`:''}`
  }
  let body='',foot='',prompt='',once=q.answered,show=once||q.flipped;
- const w=esc(v.w),label=k==='card'?(fromNotes?'翻卡自测':'今日计划'):modes[k][1];
+ const w=esc(v.w),label=k==='cloze'?'原句填空':k==='card'?(fromNotes?'翻卡自测':'今日计划'):modes[k][1];
  const word=`<div class="bigword center">${w}${play(v.w)}</div>`+(v.p?`<div class="phon">/${esc(v.p)}/</div>`:'');
  const spellingHint=k==='spell'?v.e.replace(new RegExp('(?<![a-z])'+v.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])','gi'),'________'):'';
  const entry=(hint,large=false)=>`<${large?'textarea':'input'} id="answer" placeholder="${hint}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${large?500:Math.max(80,v.w.length)}" ${once||q.compared?'readonly':''} ${large?`>${esc(q.input)}</textarea>`:`value="${esc(q.input)}">`}`;
@@ -275,6 +290,21 @@ function testPage(){
     body=k==='spell'?`<div class="clue">${esc(v.z)}</div><p>${v.w.length} 个字符 · 首字母 ${esc(v.w[0])}</p>${spellingHint!==v.e?'<div class="hint">'+esc(spellingHint)+'</div>':''}`:`<div class="row center">${button('play', '播放单词','volume-2',v.w,'primary')}${button('slow','慢速播放','audio-lines',v.w)}</div>`;
     body+=entry('输入英文，按 Enter 提交');
     if(!once)foot=button('submit','提交答案','check','','primary')
+ }else if(k==='cloze'){
+   prompt='根据原句，填入缺少的英文单词'+(v.gaps.length>3?'（各处填写同一词）':'');
+   const status=once?(q.results.at(-1).ok?'pass':'fail'):'';
+   const blank=token=>once?`<mark class="gap-key ${status}">${esc(token)}</mark>`:`<span class="gap-blank" aria-label="空格"></span>`;
+   const sentence=v.gaps.map((s,i)=>i%2?blank(s):esc(s)).join('');
+   const label=v.source||'词汇库例句';
+   body=`<div class="gap-card"><small>${icon('book-open',15)}${esc(once?label:hideInLabel(label,v.w))}</small><div lang="en">${sentence}</div>
+    ${once?`<div class="gap-tr">${esc(v.c)}${play(v.e)}</div>`:''}</div>`;
+   if(!once){
+     body+=entry('输入单词，按 Enter 提交')+`<div class="gap-hint">${q.hint?
+       `<b>${esc(v.w[0])} · ${[...v.w].length} 个字符</b>　${esc(v.note&&!v.note.z?'':v.z)}`:button('gap-hint','给我提示','lightbulb','','link')}</div>`;
+     foot=button('submit','提交答案','check','','primary')
+   }else{
+     body+=`<div class="gap-response">${q.input.trim()?'你的答案　'+esc(q.input):'本题已跳过'}${q.hint?'　·　已用提示':''}</div>`
+   }
  }else if(k==='sentence'){
     let zh=q.pos%2===1;
     prompt=zh?'请把句子译成英文':'请把句子译成中文';
@@ -296,11 +326,11 @@ function testPage(){
  if(once){
    let s=model.stats.get(v.note?.id||v.w);
    body+=`<div class="feedback ${s.ok?'pass':'fail'}"><b>${s.ok?'已掌握本题':'继续巩固'}</b>　下次复习 · ${interval(s.due-Date.now())}</div>`;
-   if(k!=='card')body+=`<div class="left"><strong>${w}</strong> ${play(v.w)}　${esc(v.z)}${k!=='sentence'?ex(v):''}</div>`;
+   if(k!=='card')body+=`<div class="left"><strong>${w}</strong> ${play(v.w)}　${esc(v.z)}${!['sentence','cloze'].includes(k)?ex(v):''}</div>`;
    foot=button('next',(q.pos===total-1?'查看结果':'下一题')+icon('arrow-right',18),'','','primary')
  }else if(k!=='card'&&!q.compared&&!q.busy&&!q.recording)foot+=button('skip','不会，查看答案','','','link')
  return `<div class="between quizbar">${button('leave','结束练习','arrow-left','','link')}<b>${label}　·　${fromNotes?'生词本':books[cfg.book][0]}</b><span>${q.pos+1} / ${total}</span></div><div class="bar progress"><i style="width:${100*(q.pos+Number(once))/total}%"></i></div>
- <section class="panel quiz"><div class="between">${fromNotes?`<span class="tag">${esc(v.edited?'自定义释义':v.tag)}</span>`:(tags(v)?'<div>'+tags(v)+'</div>':'')+star(v)}</div>
+ <section class="panel quiz ${k==='cloze'?'gap-quiz':''}"><div class="between">${fromNotes?`<span class="tag">${esc(v.edited?'自定义释义':v.tag)}</span>`:(tags(v)?'<div>'+tags(v)+'</div>':'')+star(v)}</div>
  <p>${prompt}</p>${body}<div class="row center qfoot">${foot}</div></section>`
 }
 async function grade(ok){
@@ -315,7 +345,7 @@ async function submit(){
  let q=quiz;if(!q||q.answered||q.compared)return;
  q.input=$('#answer').value;
  if(!q.input.trim())return toast('请先输入答案，或选择「不会」');
- if(q.kind==='sentence'){q.compared=true;render()}else await grade(clean(q.input)===clean(q.v.w))
+ if(q.kind==='sentence'){q.compared=true;render()}else await grade(normalizeAnswer(clean(q.input))===normalizeAnswer(clean(q.v.w)))
 }
 let ticker;
 async function record(){
@@ -401,12 +431,39 @@ async function sync(){
   toast(`已获取 ${items.length} 篇文章${result.some(r=>r.status==='rejected')?'，部分来源暂不可用':''}`)
  }finally{busy=false;if(page==='read')render()}
 }
-function openArticle(a){
+async function locate(item){
+ let loc=item.loc;
+ if(!loc){
+   const m=/^(.*) · 第 (\d+) 段$/.exec(item.source);
+   if(!m)return null;
+   const para=Number(m[2])-1;
+   const matches=articles().filter(a=>a.title===m[1]);
+   const book=classics.legacyLocation(m[1],para);
+   if(matches.length>1||matches.length&&book)return null;
+   loc=matches.length?anchor(matches[0],para):book
+ }
+ if(!loc)return null;
+ if(loc.book)return classics.locate(loc,item.e);
+ const a=articles().find(x=>x.id===loc.article);
+ return a?{loc,paras:a.paras,open:()=>openArticle(a,{para:loc.para,text:item.e})}:null
+}
+function openArticle(a,quote){
  current?.tr.cancel();
  const analysis=annotate(a.paras,index,cfg.book,model.stats,!!a.verses);
- const view={a,...analysis,marked:true};
+ const view={a,...analysis,marked:true,fromNotes:!!quote&&page==='notebook'};
  view.tr=new BilingualReader(a,analysis.sentences,{button,icon,esc,call,get,save,chapterTools:classics.tools,active:()=>page==='article'&&current===view});
- current=view;page='article';render()
+ current=view;page='article';render();
+ if(quote){
+   const line=view.sentences[quote.para]?.find(s=>s.text===quote.text);
+   const source=line&&main.querySelector(`article .tr-line[data-line="${line.line}"]`);
+   const node=source||main.querySelectorAll('.reader article>p')[quote.para];
+   if(!node)return;
+   node.classList.add('nb-located');
+   const top=node.getBoundingClientRect().top;
+   if(top<$('#tr-tools').offsetHeight||node.getBoundingClientRect().bottom>main.clientHeight-25){
+     main.scrollTop+=top-$('#tr-tools').offsetHeight-24
+   }
+ }
 }
 function article(){
  const {a,sentences,picks,key,top,marked,tr}=current;
@@ -416,8 +473,8 @@ function article(){
    const t=text(s.text);
    return tr.line(s.line,`<span class="${marked&&top.includes(s)?'focus':''}">${t.trim()}</span>`)
  };
- const back=a.book?button('nav','返回书架','arrow-left','classics','link'):button('nav','返回文章','arrow-left','read','link');
- return `<div class="between">${back}<div class="row">${a.link?button('open','原文','external-link',a.link):''}${a.book?button('quiet',current.quiet?'返回精读':'沉浸阅读','book-open'):''}${current.quiet?'':button('mark',marked?'隐藏标记':'显示标记','highlighter')}</div></div>
+ const back=current.fromNotes?button('nav','返回生词本','arrow-left','notebook','link'):a.book?button('nav','返回书架','arrow-left','classics','link'):button('nav','返回文章','arrow-left','read','link');
+ return `<div class="between reader-top">${back}<div class="row">${a.link?button('open','原文','external-link',a.link):''}${button('quiet',current.quiet?'返回精读':'沉浸阅读','book-open')}${current.quiet?'':button('mark',marked?'隐藏标记':'显示标记','highlighter')}</div></div>
  <div class="reader ${a.book?'novel':''} ${current.quiet?'quiet':''}"><article class="panel ${tr.chinese?'only-zh':''}"><div id="tr-tools">${tr.controls()}</div>
  <div class="byline">${esc(a.source)}　 ·　${sizeText(a)}　${esc(a.date)}</div>
  <h1>${tr.line(0,text(a.title,false))}</h1>${a.author?`<small>${esc(a.author)}</small>`:''}
@@ -441,16 +498,18 @@ function choose(plan=false){
 function settingsPage(){
  return title('学习设置')+`<div class="panel setup">${choose()}<h3>英文朗读语速</h3><div class="row wrap">${[[-4,'慢速'],[-2,'稍慢'],[0,'标准'],[2,'较快']].map(([k,t])=>button('speed',t,'',k,'choice '+(k===cfg.speed?'on':''))).join('')}${button('play','试听','volume-2','Small steps lead to lasting progress.')}</div></div>
  <div class="panel setup"><h2>数据与隐私</h2><p>练习记录、生词本、文章、名著阅读位置和译文缓存在本机。英译中使用离线模型，不上传文章。麦克风只在点击录音后使用，录音在内存中回放和识别，不上传。更新文章时会访问 MIT News 和 NASA。</p><p>备份包含练习、生词本及收藏的原句、当前设置、名著阅读位置及粘贴的文章。导入时合并记录，保留较新的生词和阅读位置，并沿用本机计划。</p><div class="row">${button('export','导出备份','download')}${button('import','合并备份','upload')}</div></div>
- <div class="panel setup"><h2>词屿　LexiHarbor 1.7.0 · 公开版</h2><p>本机共有 ${fmt(words.length)} 个去重词条，其中 ${fmt(words.filter(v=>v.e&&v.c).length)} 条带双语例句。备考词表供学习参考。单词朗读使用 Windows 英语语音。</p><p>在资源中心获取词典、名著、离线翻译、语法分析和跟读模型。数据来自各自的来源方，请查看相应的使用条件。个人词表、书籍和下载的资源均不含在学习备份中，换机时请先安装和导入相应资料，再合并备份。</p>${button('nav','打开资源中心','download','resources')}</div>`
+ <div class="panel setup"><h2>词屿　LexiHarbor 1.8.0 · 公开版</h2><p>本机共有 ${fmt(words.length)} 个去重词条，其中 ${fmt(words.filter(v=>v.e&&v.c).length)} 条带双语例句。备考词表供学习参考。单词朗读使用 Windows 英语语音。</p><p>在资源中心获取词典、名著、离线翻译、语法分析和跟读模型。数据来自各自的来源方，请查看相应的使用条件。个人词表、书籍和下载的资源均不含在学习备份中，换机时请先安装和导入相应资料，再合并备份。</p>${button('nav','打开资源中心','download','resources')}</div>`
 }
 
 function render(top=true){
  classics.detach();
+ style.apply(page==='article');
  if(page!=='article'&&current?.tr.running)current.tr.cancel();
  layout();
  app.innerHTML=({home,resources:resources.page,library,notebook:notebook.page,practice,memory,read,classics:classics.shelf,settings:settingsPage,quiz:testPage,article})[page]();
  if(page==='library')fillLibrary();
  if(page==='notebook')notebook.fill();
+ if(page==='article'&&current.marked&&!current.quiet)notebook.markSaved();
  if(top)main.scrollTop=0;
  if(page==='article'&&current.a.book)classics.attach(current.a,top);
  $('#answer:not([readonly])')?.focus({preventScroll:true})
@@ -471,6 +530,7 @@ function goPractice(k,s='all'){
  scope=s;mode=k;navigate('practice')
 }
 async function click(op,id,target){
+ if(op.startsWith('paper-')&&page==='article')return style.handle(op,id);
  if(op==='pack-books'){navigate('resources');return resources.handle('pack-tab','texts')}
  if(op.startsWith('pack-'))return resources.handle(op,id);
  let q=quiz;
@@ -509,6 +569,10 @@ async function click(op,id,target){
  if(op==='scope'){scope=id;render(false);return}
  if(op==='count'){count=Number(id);render(false);return}
  if(op==='start'){start(id);return}
+ if(op==='gap-demo')return tryGaps();
+ if(op==='gap-hint'&&q?.kind==='cloze'&&!q.answered){
+   q.input=$('#answer').value;q.hint=true;render(false);return
+ }
  if(op==='leave'){navigate(q.back);return}
  if(op==='review'){start('card',pool('due'),20);return}
  if(op==='mistakes'){goPractice('meaning','weak');return}
@@ -528,10 +592,10 @@ async function click(op,id,target){
  if(op==='fetch')return sync();
  if(op==='article'){openArticle(articles().find(a=>a.id===id));return}
  if(op.startsWith('lit-'))return classics.handle(op,id);
- if(op==='quiet'&&page==='article'&&current.a.book){current.quiet=!current.quiet;render();return}
+ if(op==='quiet'&&page==='article'){current.quiet=!current.quiet;keepArticle(main,()=>render(!!current.a.book));return}
  if(op==='read-aloud'&&page==='article')return call('speak',current.tr.units[Number(id)].text);
  if(op.startsWith('tr-')&&page==='article')return classics.translate(()=>current.tr.handle(op,id));
- if(op==='mark'){current.marked=!current.marked;render(!!current.a.book);return}
+ if(op==='mark'){current.marked=!current.marked;keepArticle(main,()=>render(!!current.a.book));return}
  if(op==='open')return call('open',id);
  if(op==='readquiz')return start('meaning',current.picks,20);
  if(op==='paste')return pop(`<h2>粘贴英文文章</h2><p>导入有权使用的英文内容，自动提取重点词句。</p><input id="headline" maxlength="160" placeholder="文章标题"><textarea id="content" maxlength="35000" placeholder="粘贴英文正文，可换行分段"></textarea><div class="end">${button('add','保存并精读','check','','primary')}</div>`);
@@ -562,6 +626,7 @@ document.addEventListener('keydown',e=>{
 });
 try{
  await initDb();
+ await style.init();
  let prefs,data,positions,personal;
  [data,events,prefs,cache,positions,personal]=await Promise.all([resources.init(),get(),get('prefs'),get('articles'),get('classic-progress'),call('local-books').catch(()=>[])]);
  words=data.words;classics.init(data.catalog,positions,personal);

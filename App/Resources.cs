@@ -33,7 +33,7 @@ static class Resources
         Timeout=TimeSpan.FromMinutes(8)
     };
     static Resources(){
-        Client.DefaultRequestHeaders.UserAgent.ParseAdd("LexiHarbor/1.7");
+        Client.DefaultRequestHeaders.UserAgent.ParseAdd("LexiHarbor/1.8");
         foreach(var entry in Files.Where(e=>e.Value.book))Groups.Add(entry.Key,[entry.Key]);
     }
     public static bool Has(string key)=>Groups.ContainsKey(key)&&File.Exists(Path.Combine(Packs,key,".ready"));

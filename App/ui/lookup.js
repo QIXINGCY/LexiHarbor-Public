@@ -34,7 +34,7 @@ export function readingText(text,{esc,index,marked,key,book}){
    const inner=tokenize(part,render,esc);
    return i%2?`<span class="${marked?'phrase':'expression'}" data-phrase="${esc(part)}">${inner}</span>`:inner
  }).join('');
- if(book)html=html.replace(/([“‘(]?<button [^>]*>[^<]+<\/button>[,.;:!?”’)]*)/g,chunk=>
+ html=html.replace(/([“‘(]?<button [^>]*>[^<]+<\/button>[,.;:!?”’)]*)/g,chunk=>
     chunk.startsWith('<')&&chunk.endsWith('>')?chunk:`<span class="lexeme">${chunk}</span>`);
  return html
 }
@@ -162,7 +162,7 @@ export function readingDictionary({modal,pop,esc,play,button,notebook,showWord,e
      tag:hit?.tag||(hit?.direct?'备考词汇':'待补充'),root:hit?.root||'',form:hit?.form||'',
      e:unit?.text||'',c:originalZh(rendered),source:source+(para>=0?' · 第 '+(para+1)+' 段':' · 标题'),
      phrase:phrase?phrase+'　'+(phrasesZh.get(phrase.toLowerCase())||''):''
-   },hit?.study);
+   },hit?.study,a,para);
    const translate=modal.querySelector('.context-translate');
    if(translate)translate.addEventListener('click',async()=>{
      const line=modal.querySelector('.lookup-context p');

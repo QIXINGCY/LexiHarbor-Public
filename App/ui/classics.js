@@ -227,21 +227,45 @@ export function classicShelf({main,modal,esc,fmt,icon,button,act,title,pop,toast
    const c=book.chapters[i];
    if(!c)return;
    const para=where==='resume'||modal.open&&saved?.chapter===i?saved?.para??0:0;
+   const a=await chapterData(book,i);
+   if(key!==serial||modal.open&&!modal.classList.contains('book-dialog'))return;
+   if(modal.open)modal.close();
+   begin(a,para)
+ }
+ function begin(a,para,quote){
+   detach();
+   call('stop').catch(()=>{});
+   remember(a.book,a.chapter,para,true);
+   openArticle(a,quote)
+ }
+ const heading=(book,i)=>(book.sample?'试读 · ':'')+book.zh+' · '+label(book,i);
+ async function chapterData(book,i){
+   const c=book.chapters[i];
    const file=book.volumes?'web-'+c.code:book.id;
    if(loaded?.id!==file){
      const data=book.local?await call('local-content',book.id):await packJson(book.id+'/'+file+'.json');
-     if(key!==serial||modal.open&&!modal.classList.contains('book-dialog'))return;
      loaded={id:file,data}
    }
    const verses=book.volumes?loaded.data[c.num-1]:null;
    const paras=verses?verses.map(row=>row[1]):loaded.data[i];
    if(!Array.isArray(paras)||paras.length!==c.paragraphs)throw Error('章节不完整，请检查名著文件。');
-   if(modal.open)modal.close();
-   detach();
-   call('stop').catch(()=>{});
-   remember(book,i,para,true);
-   openArticle({book,chapter:i,paras,verses,id:'classic-'+go(book,i),title:c.title,
-                source:(book.sample?'试读 · ':'')+book.zh+' · '+label(book,i),author:verses?'World English Bible Updated · 新标点和合本':book.author})
+   return {book,chapter:i,paras,verses,id:'classic-'+go(book,i),title:c.title,
+           source:heading(book,i),author:verses?'World English Bible Updated · 新标点和合本':book.author}
+ }
+ // Legacy notes only contain the displayed title, chapter and paragraph.
+ // Refuse ambiguous matches instead of opening another edition.
+ function legacyLocation(source,para){
+   const hits=[];
+   for(const b of books)for(let i=0;i<b.chapters.length;i++){
+     if(heading(b,i)===source)hits.push({book:b.id,chapter:i,para})
+   }
+   return hits.length===1?hits[0]:null
+ }
+ async function locate(loc,quote){
+   const book=byId(loc.book),c=book?.chapters[loc.chapter];
+   if(!c||loc.para>=c.paragraphs)return null;
+   const a=await chapterData(book,loc.chapter);
+   return {paras:a.paras,loc,open:()=>begin(a,loc.para,{para:loc.para,text:quote})}
  }
  function tools({book:b,chapter:i},toolbar=true){
    const menu=button('lit-toc',b.volumes?'选卷　'+label(b,i):`目录　${i+1} / ${b.chapters.length}`,'list-checks',b.id,'link toc-link');
@@ -295,7 +319,7 @@ export function classicShelf({main,modal,esc,fmt,icon,button,act,title,pop,toast
    }
  }
  modal.addEventListener('close',()=>{if(modal.classList.contains('book-dialog'))serial++});
- return {shelf,handle,attach,detach,tools,footer,continueLink,translate,
+ return {shelf,handle,locate,legacyLocation,attach,detach,tools,footer,continueLink,translate,
     update(data){bundled=data;combine(books.filter(b=>b.local))},
     init(data,state,local){bundled=data;combine(local);progress=mergeProgress(books,{},state)},
     get progress(){return progress},
