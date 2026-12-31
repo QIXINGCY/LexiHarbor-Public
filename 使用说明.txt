@@ -1,0 +1,11 @@
+词屿 LexiHarbor 1.7.0 公开版　·　Windows x64
+
+1. 请把压缩包全部解压，双击 LexiHarbor.exe。保留同一目录的 ui 和 scripts 文件夹。
+2. 首次打开即可使用原创词卡和文章。点左侧「资源中心」，选择需要的词表、词典、翻译、语法、口语模型或书籍，查看来源后确认下载。安装好即可离线使用。
+3. 英文名著可逐本获取。其他受保护的读物请自行购买或借阅，仅导入有权使用的未加密英文 EPUB。资源中心还可以导入个人词表，格式见 README.md。
+4. 换电脑时，在「学习设置」导出备份。新电脑先安装对应资源并导入相同的个人词表、电子书，再合并备份。备份含私人学习内容，请勿公开分享。
+
+需要 Windows 10 或 11 x64 和 Microsoft Edge WebView2 运行时。听力和朗读需要 Windows 英文语音，口语跟读还需要麦克风权限。
+如果下载失败，请检查网络后重试。若上游文件变更且校验失败，请查看仓库有无新版。
+运行时下载地址 https://developer.microsoft.com/microsoft-edge/webview2/
+项目与更新 https://github.com/QIXINGCY/LexiHarbor-Public/releases

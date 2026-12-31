@@ -1,0 +1,259 @@
+{
+  "IELTS_order": {
+    "sha256": "e7246bf42330dda7d0d233cf30a3cdca4a202a75bf5d5a5672796d4296d259fd",
+    "size": 1443708,
+    "url": "https://raw.githubusercontent.com/RealKai42/qwerty-learner/62518f393b93ae5fd72c1f5bfc804bf2c74ce18f/public/dicts/IELTS_order.json"
+  },
+  "TOEFL_order": {
+    "sha256": "27904ec3d6f4b7286fe5917a6510961c0bfecbba9fb188617329f8ff19b14c48",
+    "size": 699463,
+    "url": "https://raw.githubusercontent.com/RealKai42/qwerty-learner/62518f393b93ae5fd72c1f5bfc804bf2c74ce18f/public/dicts/TOEFL_order.json"
+  },
+  "alice": {
+    "book": true,
+    "sha256": "efaa2d10b25df5307a878890450d23d5008aa51b783a092c049df2ec6a6e9cce",
+    "size": 113720492,
+    "url": "https://codeload.github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel/zip/22e95777836f210049106f953983af7fc13cf40a"
+  },
+  "anne": {
+    "book": true,
+    "sha256": "00cd6048e21106534cec4aee145a888c10e2eaee6f9d22c70fa86306cdbdc9cb",
+    "size": 21878512,
+    "url": "https://codeload.github.com/standardebooks/l-m-montgomery_anne-of-green-gables/zip/ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc"
+  },
+  "beauty": {
+    "book": true,
+    "sha256": "79285874515568c5d84420341bd50fba1223860dd4f41d75edf1254b798c01c9",
+    "size": 3615434,
+    "url": "https://codeload.github.com/standardebooks/anna-sewell_black-beauty/zip/4464ece37a31f6a72bab07c2ca55a1bbd38c3ad4"
+  },
+  "carol": {
+    "book": true,
+    "sha256": "40e23b22a39a884339fed69e9deac519ffffcd2cd20ebd10bdaccb2d06238a64",
+    "size": 4446422,
+    "url": "https://codeload.github.com/standardebooks/charles-dickens_a-christmas-carol/zip/c869b75c7c9c89bb5dcc26cfea1f819dd57709f2"
+  },
+  "cet6-outline": {
+    "sha256": "74b13f3a359af7a67e8dafb99b4a79143af5bd93738f6eb29a7b92bb57bc70d0",
+    "size": 1042029,
+    "url": "https://raw.githubusercontent.com/RealKai42/qwerty-learner/62518f393b93ae5fd72c1f5bfc804bf2c74ce18f/public/dicts/cet6-outline.json"
+  },
+  "cmn-cu89s": {
+    "sha256": "6283137b11bd8181b56f36be2ebd39bbd99102809ef2e0cc74c3d6af954f2265",
+    "size": 4121157,
+    "url": "https://ebible.org/Scriptures/cmn-cu89s_vpl.zip"
+  },
+  "ctranslate2": {
+    "sha256": "511cdf810a5bf6a2cec735799e5cd47966e63f8f7688fdee1b97fed621abda00",
+    "size": 19470040,
+    "url": "https://files.pythonhosted.org/packages/ec/4c/0ecd260233290bee4b2facec4d8e755e57d8781d68f276e1248433993c9f/ctranslate2-4.6.0-cp312-cp312-win_amd64.whl"
+  },
+  "dictionary": {
+    "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+    "size": 66009548,
+    "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/ecdict.csv"
+  },
+  "dorian": {
+    "book": true,
+    "sha256": "bd409e36a3cf8fd0eb4f76760d859e87e6e98fc26353ff9e9f5f22e5c74f59a5",
+    "size": 1855481,
+    "url": "https://codeload.github.com/standardebooks/oscar-wilde_the-picture-of-dorian-gray/zip/fddca514b83fea1926433e29546e1f814f7d1068"
+  },
+  "dracula": {
+    "book": true,
+    "sha256": "9b7b569e9db1e5de22ae5a3e95b6f713203408b94eeaa53b48a03a4966aeeff7",
+    "size": 1501459,
+    "url": "https://codeload.github.com/standardebooks/bram-stoker_dracula/zip/e12bd01d16d938f8e0889e83584226fc7d42002d"
+  },
+  "emma": {
+    "book": true,
+    "sha256": "4f97b23c795bb61ea3da75e610e7fdfac7658aa438289ebbeab8865dd4019ec7",
+    "size": 2220380,
+    "url": "https://codeload.github.com/standardebooks/jane-austen_emma/zip/68be953da29805a3f0474027f65727c917064c03"
+  },
+  "engwebp": {
+    "sha256": "5f81ef341eb4e8306a33b4a56a56b6439000d7174aceedac5729a9f433ebb868",
+    "size": 4283514,
+    "url": "https://ebible.org/Scriptures/engwebp_vpl.zip"
+  },
+  "expectations": {
+    "book": true,
+    "sha256": "34a663125e57e60e248193291174a545572dd3464a930f45f94b975cf8730455",
+    "size": 7211033,
+    "url": "https://codeload.github.com/standardebooks/charles-dickens_great-expectations/zip/11b32cddf58327f2b610737aafc2ab42e5c825f0"
+  },
+  "fang": {
+    "book": true,
+    "sha256": "cbcadc3459ed2732e37f22ec37911a92c88e05166e0e6c9c71cdc2e7885c3c4c",
+    "size": 1180074,
+    "url": "https://codeload.github.com/standardebooks/jack-london_white-fang/zip/6a17d530b78c1813aa37b4931c25eec9ac0cf69c"
+  },
+  "garden": {
+    "book": true,
+    "sha256": "c388cbdc2e1b7d20e10f45716a1fe694b29cb3ebb97c0cdf82005ceeb11466fe",
+    "size": 1184620,
+    "url": "https://codeload.github.com/standardebooks/frances-hodgson-burnett_the-secret-garden/zip/092c49544e2120ebbd6f5f3a270bacb919285015"
+  },
+  "gatsby": {
+    "book": true,
+    "sha256": "b6c02c1d11c4ff9b59258795f8387ea003d746f4c138e8bbe9e487e32103c516",
+    "size": 51827422,
+    "url": "https://codeload.github.com/standardebooks/f-scott-fitzgerald_the-great-gatsby/zip/e20e2dea21971a51c56f64fb2614941e90c695a2"
+  },
+  "goblin": {
+    "book": true,
+    "sha256": "2f9cdcd017c9cd18cd61f83bad9fb2642d61b97a7b54c6980d278352f360aea3",
+    "size": 6572771,
+    "url": "https://codeload.github.com/standardebooks/george-macdonald_the-princess-and-the-goblin/zip/e6063570d209c530c4d4c0d81ff7c693a5831129"
+  },
+  "heights": {
+    "book": true,
+    "sha256": "4e5fcd55a361e84bb5acd0ecb1a6e3ed5d2bb192c951cf00ded6fc787ddd21cb",
+    "size": 4801798,
+    "url": "https://codeload.github.com/standardebooks/emily-bronte_wuthering-heights/zip/69a0452a15a67f9c0f3119efe53115adb269d738"
+  },
+  "holmes": {
+    "book": true,
+    "sha256": "bef7d7c20a5e291638221645f5ef5c147b810d41355a5b3e3d5023ed0b56341f",
+    "size": 3127277,
+    "url": "https://codeload.github.com/standardebooks/arthur-conan-doyle_the-adventures-of-sherlock-holmes/zip/c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4"
+  },
+  "hound": {
+    "book": true,
+    "sha256": "d1f09b3e8e8f45a2cc155a6b5173f1acce8116b6b352a4df43c04fa72d1a5105",
+    "size": 899218,
+    "url": "https://codeload.github.com/standardebooks/arthur-conan-doyle_the-hound-of-the-baskervilles/zip/fee16ecc2adbcbcfcb877ce61002c9cf7d21b45b"
+  },
+  "innocence": {
+    "book": true,
+    "sha256": "d13527791d9fc6460644522021794174e392ecc4d0c35a60d06d166973faba64",
+    "size": 1396958,
+    "url": "https://codeload.github.com/standardebooks/edith-wharton_the-age-of-innocence/zip/33e101692c62d5da15dcc7bd77b2d7b54ad6d946"
+  },
+  "invisible": {
+    "book": true,
+    "sha256": "3ea9300bfa082c340b7664817725822b933c9c6d61a9024422ee8c54a11d36eb",
+    "size": 1479807,
+    "url": "https://codeload.github.com/standardebooks/h-g-wells_the-invisible-man/zip/58775131dd1a3a1f55f871d9f4a01c18b5f0b482"
+  },
+  "island": {
+    "book": true,
+    "sha256": "8cd0b8e032768bb6aabeb6428a67a68902a5c6a1477e0008a99279def2eace2e",
+    "size": 4715318,
+    "url": "https://codeload.github.com/standardebooks/robert-louis-stevenson_treasure-island/zip/5fcd77dc7a3814c11d258ad2364b9303c387b687"
+  },
+  "jane": {
+    "book": true,
+    "sha256": "b0f6ce20996b1b31645a90cd58939a57142c7ac05c276c26e66ed1cc009b3680",
+    "size": 8974358,
+    "url": "https://codeload.github.com/standardebooks/charlotte-bronte_jane-eyre/zip/6a2cb554ef80e6fd0882dcecab4fc06ce2298526"
+  },
+  "jekyll": {
+    "book": true,
+    "sha256": "aa07c8711a8389b938f4be6ae1823bd12ac5792406bcedd0fd8e7ac68692e980",
+    "size": 673761,
+    "url": "https://codeload.github.com/standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde/zip/f20c867f2cd7cb5fc772a2760ab442d9de6e9817"
+  },
+  "lost": {
+    "book": true,
+    "sha256": "e1c84137e4c3992ef225f450ade6bc10d69f09727d9c9585c5910c99a6b562cf",
+    "size": 5849888,
+    "url": "https://codeload.github.com/standardebooks/arthur-conan-doyle_the-lost-world/zip/ef05575d9889153739ef2617f12245b5ee82e12a"
+  },
+  "moreau": {
+    "book": true,
+    "sha256": "7c6aaf6f22aab2c42fd7c277b512053144fc7400f0f2973b160f16fa045dbb29",
+    "size": 1926175,
+    "url": "https://codeload.github.com/standardebooks/h-g-wells_the-island-of-doctor-moreau/zip/b0c7408dd994bee0b00c8870a089d1aa0d4bd42c"
+  },
+  "mt": {
+    "sha256": "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab",
+    "size": 70743021,
+    "url": "https://argos-net.com/v1/translate-en_zh-1_9.argosmodel"
+  },
+  "northanger": {
+    "book": true,
+    "sha256": "6933a2c350caeeb4a563b00786f5f51606601155414365f2b7dad7cc3e2e4f76",
+    "size": 1918026,
+    "url": "https://codeload.github.com/standardebooks/jane-austen_northanger-abbey/zip/04dd8991635862573deae71bd05f6e8c0a06a720"
+  },
+  "oz": {
+    "book": true,
+    "sha256": "8ed1bd93e45210d6508d07ea93cbfd49a2bc14fd32c6ac4cf4b65e92242aa5e3",
+    "size": 3638003,
+    "url": "https://codeload.github.com/standardebooks/l-frank-baum_the-wonderful-wizard-of-oz/zip/d302aeba0373fcef5224c12e36728c477f22fbb8"
+  },
+  "parser": {
+    "sha256": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957",
+    "size": 16309608,
+    "url": "https://raw.githubusercontent.com/jwijffels/udpipe.models.ud.2.5/17d6bbfb7f138f9ba2cf04692f15d892becf0246/inst/udpipe-ud-2.5-191206/english-ewt-ud-2.5-191206.udpipe"
+  },
+  "persuasion": {
+    "book": true,
+    "sha256": "2d66d933dd5cf9fcd61f97e7ff48f45b2f451b69f311f90a98a36fd84f2f1f6a",
+    "size": 5099168,
+    "url": "https://codeload.github.com/standardebooks/jane-austen_persuasion/zip/bfb6a80fb30d5f5925fcaffc451bb80ac18a9e07"
+  },
+  "pride": {
+    "book": true,
+    "sha256": "1c64813761cbf41a92dbaf1b09d267cd34a0333f508b47f6d3c25fdc60161539",
+    "size": 1540890,
+    "url": "https://codeload.github.com/standardebooks/jane-austen_pride-and-prejudice/zip/91ffbebc833e7e4d06730afbb81a6024dc92e7cc"
+  },
+  "princess": {
+    "book": true,
+    "sha256": "415e5feba19b18fdc52486194ea41d1192a33aa088d677fb2291890228562e32",
+    "size": 2323302,
+    "url": "https://codeload.github.com/standardebooks/frances-hodgson-burnett_a-little-princess/zip/abc4991b27ab7410904e528705ebf39bd73a1e54"
+  },
+  "python": {
+    "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+    "size": 11133606,
+    "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip"
+  },
+  "railway": {
+    "book": true,
+    "sha256": "19131c59febc9aa1145553fe1ca48a1e00dde836e9f7d85c0b6d1260a23dce8d",
+    "size": 6103571,
+    "url": "https://codeload.github.com/standardebooks/e-nesbit_the-railway-children/zip/46d51142c180605d6e1f4d921305f7582a783184"
+  },
+  "sentencepiece": {
+    "sha256": "4cdc7c36234fda305e85c32949c5211faaf8dd886096c7cea289ddc12a2d02de",
+    "size": 1054671,
+    "url": "https://files.pythonhosted.org/packages/2d/81/92df5673c067148c2545b1bfe49adfd775bcc3a169a047f5a0e6575ddaca/sentencepiece-0.2.1-cp312-cp312-win_amd64.whl"
+  },
+  "time": {
+    "book": true,
+    "sha256": "59a3afa585bc264f667f904525839355986d193026ea9676cfd993394ad4668d",
+    "size": 1699140,
+    "url": "https://codeload.github.com/standardebooks/h-g-wells_the-time-machine/zip/fbd98543d4195ffdd8dbb90facb4309223bcb147"
+  },
+  "ufal.udpipe": {
+    "sha256": "2dca7fcd2de1364ae72a0430eb629c58998c25c3e8f020676670d2e4f3a3a8c3",
+    "size": 875169,
+    "url": "https://files.pythonhosted.org/packages/04/e5/c3ee5f8fc497bf31176bf5e11e9dcdbe1f10fa39bb33dba35104d6f981e1/ufal_udpipe-1.4.0.1-cp312-cp312-win_amd64.whl"
+  },
+  "vosk": {
+    "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+    "size": 41205931,
+    "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
+  },
+  "wild": {
+    "book": true,
+    "sha256": "1ab6c2b75971dbbce77bbabaa6f45f23f78208fa108272ef1062bcfb5be55e7b",
+    "size": 2566598,
+    "url": "https://codeload.github.com/standardebooks/jack-london_the-call-of-the-wild/zip/72ac0731dd311963f207a576fa28580e8f26640d"
+  },
+  "willows": {
+    "book": true,
+    "sha256": "1e73f8c34a35d045c70fedc20e88e1bde87438b8b7e57c384525e2f8dd8b87d1",
+    "size": 2388566,
+    "url": "https://codeload.github.com/standardebooks/kenneth-grahame_the-wind-in-the-willows/zip/719d61fdd8bc496b1ffb886f1fb759555e5e8375"
+  },
+  "women": {
+    "book": true,
+    "sha256": "3ed4da76712dec62960d7cf6c15b350dfecb816591372571abf290b9ddd5d8bc",
+    "size": 2082463,
+    "url": "https://codeload.github.com/standardebooks/louisa-may-alcott_little-women/zip/279cdbb9a6885afd1b1321d8c1b687d6448199cf"
+  }
+}

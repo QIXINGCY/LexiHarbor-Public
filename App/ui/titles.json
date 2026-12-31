@@ -1,0 +1,226 @@
+[
+  {
+    "id": "alice",
+    "zh": "爱丽丝梦游仙境",
+    "writer": "刘易斯·卡罗尔",
+    "count": 12,
+    "repo": "lewis-carroll_alices-adventures-in-wonderland_john-tenniel"
+  },
+  {
+    "id": "oz",
+    "zh": "绿野仙踪",
+    "writer": "莱曼·弗兰克·鲍姆",
+    "count": 24,
+    "repo": "l-frank-baum_the-wonderful-wizard-of-oz"
+  },
+  {
+    "id": "garden",
+    "zh": "秘密花园",
+    "writer": "弗朗西丝·霍奇森·伯内特",
+    "count": 27,
+    "repo": "frances-hodgson-burnett_the-secret-garden"
+  },
+  {
+    "id": "holmes",
+    "zh": "福尔摩斯冒险史",
+    "writer": "阿瑟·柯南·道尔",
+    "count": 12,
+    "repo": "arthur-conan-doyle_the-adventures-of-sherlock-holmes"
+  },
+  {
+    "id": "wild",
+    "zh": "野性的呼唤",
+    "writer": "杰克·伦敦",
+    "count": 7,
+    "repo": "jack-london_the-call-of-the-wild"
+  },
+  {
+    "id": "island",
+    "zh": "金银岛",
+    "writer": "罗伯特·路易斯·史蒂文森",
+    "count": 34,
+    "repo": "robert-louis-stevenson_treasure-island"
+  },
+  {
+    "id": "time",
+    "zh": "时间机器",
+    "writer": "赫伯特·乔治·威尔斯",
+    "count": 13,
+    "repo": "h-g-wells_the-time-machine"
+  },
+  {
+    "id": "carol",
+    "zh": "圣诞颂歌",
+    "writer": "查尔斯·狄更斯",
+    "count": 5,
+    "repo": "charles-dickens_a-christmas-carol"
+  },
+  {
+    "id": "gatsby",
+    "zh": "了不起的盖茨比",
+    "writer": "弗朗西斯·斯科特·菲茨杰拉德",
+    "count": 9,
+    "repo": "f-scott-fitzgerald_the-great-gatsby"
+  },
+  {
+    "id": "pride",
+    "zh": "傲慢与偏见",
+    "writer": "简·奥斯汀",
+    "count": 61,
+    "repo": "jane-austen_pride-and-prejudice"
+  },
+  {
+    "id": "jane",
+    "zh": "简·爱",
+    "writer": "夏洛蒂·勃朗特",
+    "count": 38,
+    "repo": "charlotte-bronte_jane-eyre"
+  },
+  {
+    "id": "dorian",
+    "zh": "道林·格雷的画像",
+    "writer": "奥斯卡·王尔德",
+    "count": 20,
+    "repo": "oscar-wilde_the-picture-of-dorian-gray"
+  },
+  {
+    "id": "willows",
+    "zh": "柳林风声",
+    "writer": "肯尼思·格雷厄姆",
+    "count": 12,
+    "repo": "kenneth-grahame_the-wind-in-the-willows"
+  },
+  {
+    "id": "anne",
+    "zh": "绿山墙的安妮",
+    "writer": "露西·莫德·蒙哥马利",
+    "count": 38,
+    "repo": "l-m-montgomery_anne-of-green-gables"
+  },
+  {
+    "id": "beauty",
+    "zh": "黑骏马",
+    "writer": "安娜·休厄尔",
+    "count": 49,
+    "repo": "anna-sewell_black-beauty"
+  },
+  {
+    "id": "railway",
+    "zh": "铁路边的孩子们",
+    "writer": "伊迪丝·内斯比特",
+    "count": 14,
+    "repo": "e-nesbit_the-railway-children"
+  },
+  {
+    "id": "princess",
+    "zh": "小公主",
+    "writer": "弗朗西丝·霍奇森·伯内特",
+    "count": 19,
+    "repo": "frances-hodgson-burnett_a-little-princess"
+  },
+  {
+    "id": "women",
+    "zh": "小妇人",
+    "writer": "路易莎·梅·奥尔科特",
+    "count": 47,
+    "repo": "louisa-may-alcott_little-women"
+  },
+  {
+    "id": "hound",
+    "zh": "巴斯克维尔的猎犬",
+    "writer": "阿瑟·柯南·道尔",
+    "count": 15,
+    "repo": "arthur-conan-doyle_the-hound-of-the-baskervilles"
+  },
+  {
+    "id": "invisible",
+    "zh": "隐形人",
+    "writer": "赫伯特·乔治·威尔斯",
+    "count": 29,
+    "repo": "h-g-wells_the-invisible-man"
+  },
+  {
+    "id": "moreau",
+    "zh": "莫罗博士岛",
+    "writer": "赫伯特·乔治·威尔斯",
+    "count": 22,
+    "repo": "h-g-wells_the-island-of-doctor-moreau"
+  },
+  {
+    "id": "fang",
+    "zh": "白牙",
+    "writer": "杰克·伦敦",
+    "count": 25,
+    "repo": "jack-london_white-fang"
+  },
+  {
+    "id": "lost",
+    "zh": "失落的世界",
+    "writer": "阿瑟·柯南·道尔",
+    "count": 16,
+    "repo": "arthur-conan-doyle_the-lost-world"
+  },
+  {
+    "id": "goblin",
+    "zh": "公主与妖精",
+    "writer": "乔治·麦克唐纳",
+    "count": 32,
+    "repo": "george-macdonald_the-princess-and-the-goblin"
+  },
+  {
+    "id": "persuasion",
+    "zh": "劝导",
+    "writer": "简·奥斯汀",
+    "count": 24,
+    "repo": "jane-austen_persuasion"
+  },
+  {
+    "id": "northanger",
+    "zh": "诺桑觉寺",
+    "writer": "简·奥斯汀",
+    "count": 31,
+    "repo": "jane-austen_northanger-abbey"
+  },
+  {
+    "id": "emma",
+    "zh": "爱玛",
+    "writer": "简·奥斯汀",
+    "count": 55,
+    "repo": "jane-austen_emma"
+  },
+  {
+    "id": "expectations",
+    "zh": "远大前程",
+    "writer": "查尔斯·狄更斯",
+    "count": 59,
+    "repo": "charles-dickens_great-expectations"
+  },
+  {
+    "id": "heights",
+    "zh": "呼啸山庄",
+    "writer": "艾米莉·勃朗特",
+    "count": 34,
+    "repo": "emily-bronte_wuthering-heights"
+  },
+  {
+    "id": "innocence",
+    "zh": "纯真年代",
+    "writer": "伊迪丝·华顿",
+    "count": 34,
+    "repo": "edith-wharton_the-age-of-innocence"
+  },
+  {
+    "id": "dracula",
+    "zh": "德古拉",
+    "writer": "布拉姆·斯托克",
+    "count": 28,
+    "repo": "bram-stoker_dracula"
+  },
+  {
+    "id": "jekyll",
+    "zh": "化身博士",
+    "writer": "罗伯特·路易斯·史蒂文森",
+    "count": 10,
+    "repo": "robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde"
+  }
+]

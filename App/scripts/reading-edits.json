@@ -1,0 +1,397 @@
+{
+  "On a summer afternoon, two streets a block apart can feel like different cities.": {
+    "tokens": {
+      "9": {
+        "head": 10,
+        "rel": "obl"
+      },
+      "10": {
+        "head": 7,
+        "rel": "advmod"
+      }
+    },
+    "note": {
+      "label": "距离表达",
+      "value": "a block apart",
+      "hint": "a block 说明相隔的距离，整个短语后置修饰 two streets。",
+      "extra": "",
+      "ids": []
+    }
+  },
+  "On the other, the shadows of plane trees overlap, leaving only narrow ribbons of light.": {
+    "tokens": {
+      "3": {
+        "head": 10,
+        "rel": "obl"
+      },
+      "4": {
+        "head": 10,
+        "rel": "punct"
+      },
+      "6": {
+        "head": 10,
+        "rel": "nsubj"
+      },
+      "10": {
+        "head": 0,
+        "rel": "root",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "overlap"
+      },
+      "12": {
+        "head": 10,
+        "rel": "advcl"
+      }
+    }
+  },
+  "A city can, in other words, have abundant green space and still offer a pedestrian remarkably little shade.": {
+    "tokens": {
+      "2": {
+        "head": 9,
+        "rel": "nsubj"
+      },
+      "3": {
+        "head": 9,
+        "rel": "aux"
+      },
+      "7": {
+        "head": 9,
+        "rel": "obl"
+      },
+      "9": {
+        "head": 0,
+        "rel": "root",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "have"
+      },
+      "10": {
+        "head": 12,
+        "rel": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "abundant"
+      },
+      "12": {
+        "head": 9,
+        "rel": "obj"
+      },
+      "15": {
+        "head": 9,
+        "rel": "conj",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "offer"
+      },
+      "17": {
+        "head": 15,
+        "rel": "iobj"
+      }
+    },
+    "note": {
+      "label": "插入语",
+      "value": "in other words",
+      "hint": "意思是“换句话说”。先跳过这个插入语，把 can 和 have 连起来读。",
+      "extra": "",
+      "ids": []
+    }
+  },
+  "The landscape has hardly changed, yet the experience of crossing it has.": {
+    "tokens": {
+      "9": {
+        "head": 13,
+        "rel": "nsubj"
+      },
+      "11": {
+        "head": 9,
+        "rel": "nmod",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "cross"
+      },
+      "12": {
+        "head": 11,
+        "rel": "obj"
+      },
+      "13": {
+        "head": 5,
+        "rel": "conj"
+      }
+    },
+    "note": {
+      "label": "谓语省略",
+      "value": "the experience of crossing it has",
+      "hint": "has 后省略了前面已出现的 changed。yet 把前后的反差连接起来。",
+      "extra": "",
+      "ids": []
+    }
+  },
+  "The longer the exposure, the more likely a distant galaxy is to emerge from the background.": {
+    "tokens": {
+      "1": {
+        "head": 2,
+        "rel": "advmod"
+      },
+      "2": {
+        "head": 8,
+        "rel": "advcl"
+      },
+      "4": {
+        "head": 2,
+        "rel": "nsubj"
+      },
+      "6": {
+        "head": 7,
+        "rel": "advmod"
+      },
+      "8": {
+        "head": 0,
+        "rel": "root",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "likely"
+      },
+      "11": {
+        "head": 8,
+        "rel": "nsubj"
+      },
+      "12": {
+        "head": 8,
+        "rel": "cop"
+      },
+      "14": {
+        "head": 8,
+        "rel": "xcomp"
+      }
+    },
+    "note": {
+      "label": "比较结构",
+      "value": "The longer the exposure, the more likely",
+      "hint": "the + 比较级 …, the + 比较级 … 表示“越……就越……”。前半句省略了 is。",
+      "extra": "",
+      "ids": []
+    }
+  },
+  "Yet patience alone cannot produce a reliable image.": {
+    "tokens": {
+      "1": {
+        "head": 6,
+        "rel": "cc"
+      }
+    }
+  },
+  "A detector records signals of its own, and a brief encounter with a particle from space can leave a bright streak across the frame.": {
+    "tokens": {
+      "9": {
+        "head": 19,
+        "rel": "cc"
+      },
+      "12": {
+        "head": 19,
+        "rel": "nsubj"
+      }
+    }
+  },
+  "A stray mark on one sheet, by contrast, looks increasingly out of place.": {
+    "tokens": {
+      "9": {
+        "head": 11,
+        "rel": "obl"
+      }
+    },
+    "note": {
+      "label": "系表结构",
+      "value": "looks increasingly out of place",
+      "hint": "look 在这里表示“显得”。out of place 表示不协调，increasingly 表示程度逐渐加深。",
+      "extra": "",
+      "ids": []
+    }
+  },
+  "Grains of sand carried by the waves wear away the base of the cliff.": {
+    "tokens": {
+      "9": {
+        "head": 8,
+        "rel": "compound:prt",
+        "pos": "ADP",
+        "tag": "RP",
+        "lemma": "away"
+      }
+    }
+  },
+  "A survey begun just after a collapse may suggest that erosion has stopped, whereas a shorter study that includes the event may imply an alarming rate of loss.": {
+    "tokens": {
+      "10": {
+        "head": 13,
+        "rel": "mark",
+        "pos": "SCONJ",
+        "tag": "IN",
+        "lemma": "that"
+      },
+      "24": {
+        "head": 9,
+        "rel": "advcl"
+      }
+    }
+  },
+  "If the maps are carefully aligned, features that appear in every layer become easier to recognize.": {
+    "tokens": {
+      "6": {
+        "head": 14,
+        "rel": "advcl"
+      },
+      "8": {
+        "head": 14,
+        "rel": "nsubj"
+      },
+      "14": {
+        "head": 0,
+        "rel": "root",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "become"
+      },
+      "17": {
+        "head": 15,
+        "rel": "xcomp"
+      }
+    }
+  },
+  "What looks like one point of light may turn out to be two nearby stars.": {
+    "tokens": {
+      "2": {
+        "head": 9,
+        "rel": "csubj"
+      },
+      "3": {
+        "head": 5,
+        "rel": "case",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "like"
+      },
+      "5": {
+        "head": 2,
+        "rel": "obl"
+      },
+      "9": {
+        "head": 0,
+        "rel": "root"
+      }
+    },
+    "note": {
+      "label": "固定结构",
+      "value": "may turn out to be",
+      "hint": "turn out to be 表示“结果是，原来是”。may 说明这仍是一种可能。",
+      "extra": "",
+      "ids": []
+    }
+  },
+  "What initially appears to be noise may warrant a second look.": {
+    "tokens": {
+      "3": {
+        "head": 8,
+        "rel": "csubj"
+      },
+      "4": {
+        "head": 6,
+        "rel": "mark"
+      },
+      "5": {
+        "head": 6,
+        "rel": "cop"
+      },
+      "6": {
+        "head": 3,
+        "rel": "xcomp",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "noise"
+      },
+      "8": {
+        "head": 0,
+        "rel": "root"
+      }
+    }
+  },
+  "Its apparent simplicity is, in part, a record of what the observers learned to leave out.": {
+    "tokens": {
+      "11": {
+        "head": 15,
+        "rel": "case"
+      },
+      "12": {
+        "head": 17,
+        "rel": "obj"
+      },
+      "15": {
+        "head": 10,
+        "rel": "acl"
+      }
+    }
+  },
+  "As a result, the rock above loses support long before any movement is visible from the beach.": {
+    "tokens": {
+      "7": {
+        "head": 6,
+        "rel": "advmod",
+        "pos": "ADV",
+        "tag": "RB",
+        "lemma": "above"
+      },
+      "9": {
+        "head": 8,
+        "rel": "obj"
+      },
+      "10": {
+        "head": 11,
+        "rel": "advmod"
+      },
+      "11": {
+        "head": 15,
+        "rel": "mark",
+        "pos": "SCONJ",
+        "tag": "IN",
+        "lemma": "before"
+      },
+      "13": {
+        "head": 15,
+        "rel": "nsubj"
+      },
+      "15": {
+        "head": 8,
+        "rel": "advcl"
+      }
+    }
+  },
+  "To understand the coastline, we need to know how long each observer stood there, as well as what each one saw.": {
+    "tokens": {
+      "17": {
+        "head": 23,
+        "rel": "cc"
+      },
+      "20": {
+        "head": 23,
+        "rel": "obj"
+      },
+      "22": {
+        "head": 23,
+        "rel": "nsubj"
+      },
+      "23": {
+        "head": 14,
+        "rel": "conj",
+        "pos": "VERB",
+        "tag": "VBD",
+        "lemma": "see"
+      }
+    },
+    "note": {
+      "label": "并列的间接问句",
+      "value": "as well as",
+      "hint": "how long each observer stood there 和 what each one saw 并列，都说明需要了解的内容。",
+      "extra": "",
+      "ids": []
+    }
+  }
+}

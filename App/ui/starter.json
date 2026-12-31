@@ -1,0 +1,242 @@
+[
+  {
+    "w": "adapt",
+    "z": "适应，调整",
+    "p": "əˈdæpt",
+    "e": "We adapt our reading plan to the time we have.",
+    "c": "我们根据可用的时间调整阅读计划。",
+    "s": "LexiHarbor",
+    "f": 2500,
+    "m": 7
+  },
+  {
+    "w": "allocate",
+    "z": "分配，拨出",
+    "p": "ˈæləkeɪt",
+    "e": "I allocate ten minutes to review after dinner.",
+    "c": "我在晚饭后留出十分钟复习。",
+    "s": "LexiHarbor",
+    "f": 2501,
+    "m": 7
+  },
+  {
+    "w": "assume",
+    "z": "假定，认为",
+    "p": "əˈsuːm",
+    "e": "Do not assume the smallest jar is empty.",
+    "c": "不要以为最小的罐子就是空的。",
+    "s": "LexiHarbor",
+    "f": 2502,
+    "m": 7
+  },
+  {
+    "w": "benefit",
+    "z": "益处，受益",
+    "p": "ˈbenɪfɪt",
+    "e": "One benefit of cycling is the chance to explore side streets.",
+    "c": "骑车的一个好处是有机会探索小巷。",
+    "s": "LexiHarbor",
+    "f": 2503,
+    "m": 7
+  },
+  {
+    "w": "clarify",
+    "z": "澄清，说明",
+    "p": "ˈklærəfaɪ",
+    "e": "A sketch can clarify the most difficult step.",
+    "c": "一张草图就能把最难的一步讲清楚。",
+    "s": "LexiHarbor",
+    "f": 2504,
+    "m": 7
+  },
+  {
+    "w": "compare",
+    "z": "比较",
+    "p": "kəmˈper",
+    "e": "Compare the two reports before you draw a conclusion.",
+    "c": "先比较两份报告，再下结论。",
+    "s": "LexiHarbor",
+    "f": 2505,
+    "m": 7
+  },
+  {
+    "w": "decline",
+    "z": "下降，谢绝",
+    "p": "dɪˈklaɪn",
+    "e": "The decline in traffic made the square much quieter.",
+    "c": "车流量减少后，广场安静了许多。",
+    "s": "LexiHarbor",
+    "f": 2506,
+    "m": 7
+  },
+  {
+    "w": "evidence",
+    "z": "证据，依据",
+    "p": "ˈevɪdəns",
+    "e": "The footprints were the only evidence of a visitor.",
+    "c": "那些脚印是有人来过的唯一证据。",
+    "s": "LexiHarbor",
+    "f": 2507,
+    "m": 7
+  },
+  {
+    "w": "flexible",
+    "z": "灵活的，易弯曲的",
+    "p": "ˈfleksəbəl",
+    "e": "A flexible schedule lets us work around the tides.",
+    "c": "灵活的日程让我们能根据潮汐安排工作。",
+    "s": "LexiHarbor",
+    "f": 2508,
+    "m": 7
+  },
+  {
+    "w": "gradual",
+    "z": "逐渐的",
+    "p": "ˈɡrædʒuəl",
+    "e": "We noticed a gradual change in the color of the leaves.",
+    "c": "我们注意到树叶的颜色在逐渐变化。",
+    "s": "LexiHarbor",
+    "f": 2509,
+    "m": 7
+  },
+  {
+    "w": "identify",
+    "z": "识别，确定",
+    "p": "aɪˈdentəfaɪ",
+    "e": "Can you identify a bird by its call alone?",
+    "c": "你能只凭叫声认出一种鸟吗？",
+    "s": "LexiHarbor",
+    "f": 2510,
+    "m": 7
+  },
+  {
+    "w": "insight",
+    "z": "洞察，深入了解",
+    "p": "ˈɪnsaɪt",
+    "e": "The diary offers insight into life at sea.",
+    "c": "这本日记让人深入了解海上生活。",
+    "s": "LexiHarbor",
+    "f": 2511,
+    "m": 7
+  },
+  {
+    "w": "maintain",
+    "z": "维持，保养",
+    "p": "meɪnˈteɪn",
+    "e": "Local volunteers maintain the footpath along the river.",
+    "c": "当地志愿者负责维护河边的步道。",
+    "s": "LexiHarbor",
+    "f": 2512,
+    "m": 7
+  },
+  {
+    "w": "observe",
+    "z": "观察，遵守",
+    "p": "əbˈzɜːrv",
+    "e": "We took turns to observe the nest from a distance.",
+    "c": "我们轮流在远处观察鸟巢。",
+    "s": "LexiHarbor",
+    "f": 2513,
+    "m": 7
+  },
+  {
+    "w": "pattern",
+    "z": "模式，图案",
+    "p": "ˈpætərn",
+    "e": "A clear pattern emerged after a week of measurements.",
+    "c": "测量一周后，一个清晰的规律显现出来。",
+    "s": "LexiHarbor",
+    "f": 2514,
+    "m": 7
+  },
+  {
+    "w": "precise",
+    "z": "精确的，确切的",
+    "p": "prɪˈsaɪs",
+    "e": "The guide gave us precise directions to the cabin.",
+    "c": "向导准确地告诉我们去小木屋的路线。",
+    "s": "LexiHarbor",
+    "f": 2515,
+    "m": 7
+  },
+  {
+    "w": "reflect",
+    "z": "反射，反映，反思",
+    "p": "rɪˈflekt",
+    "e": "These photographs reflect a century of change.",
+    "c": "这些照片反映了一个世纪的变迁。",
+    "s": "LexiHarbor",
+    "f": 2516,
+    "m": 7
+  },
+  {
+    "w": "reliable",
+    "z": "可靠的",
+    "p": "rɪˈlaɪəbəl",
+    "e": "We need a reliable way to measure rainfall.",
+    "c": "我们需要一种可靠的降雨量测量方法。",
+    "s": "LexiHarbor",
+    "f": 2517,
+    "m": 7
+  },
+  {
+    "w": "resilient",
+    "z": "有恢复力的，坚韧的",
+    "p": "rɪˈzɪliənt",
+    "e": "The resilient plants grew back after the storm.",
+    "c": "这些生命力顽强的植物在暴风雨后又长了出来。",
+    "s": "LexiHarbor",
+    "f": 2518,
+    "m": 7
+  },
+  {
+    "w": "retain",
+    "z": "保留，记住",
+    "p": "rɪˈteɪn",
+    "e": "Short quizzes help me retain new expressions.",
+    "c": "小测验帮助我记住新学的表达。",
+    "s": "LexiHarbor",
+    "f": 2519,
+    "m": 7
+  },
+  {
+    "w": "significant",
+    "z": "显著的，重要的",
+    "p": "sɪɡˈnɪfɪkənt",
+    "e": "The second trial showed a significant improvement.",
+    "c": "第二次试验显示出显著的进步。",
+    "s": "LexiHarbor",
+    "f": 2520,
+    "m": 7
+  },
+  {
+    "w": "strategy",
+    "z": "策略，方法",
+    "p": "ˈstrætədʒi",
+    "e": "Her strategy was to read the questions first.",
+    "c": "她的策略是先读问题。",
+    "s": "LexiHarbor",
+    "f": 2521,
+    "m": 7
+  },
+  {
+    "w": "thrive",
+    "z": "茁壮成长，兴旺",
+    "p": "θraɪv",
+    "e": "These herbs thrive on a sunny windowsill.",
+    "c": "这些香草在阳光充足的窗台上长得很好。",
+    "s": "LexiHarbor",
+    "f": 2522,
+    "m": 7
+  },
+  {
+    "w": "verify",
+    "z": "核实，验证",
+    "p": "ˈverəfaɪ",
+    "e": "Please verify the date before booking a ticket.",
+    "c": "订票前请核实日期。",
+    "s": "LexiHarbor",
+    "f": 2523,
+    "m": 7
+  }
+]
